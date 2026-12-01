@@ -82,7 +82,7 @@
     {
       "id": "venv",
       "label": "Python 3.12 environment with Kokoro",
-      "needed_for": ["kokoro"],
+      "needed_for": ["all"],
       "requires": ["uv", "python312"],
       "size_label": "about 40 MB download, 135 MB on disk",
       "size_bytes": null,

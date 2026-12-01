@@ -247,7 +247,9 @@ class PreflightTests(SetupCase):
 
     def test_voice_selection_drops_kokoro_only_tools(self) -> None:
         rep = self.report("--mode", "mockup", "--voice", "other")
-        self.assertNotIn("venv", rep.rows)
+        # Every stage script runs on the managed venv, whatever the voice; only the
+        # Kokoro model is Kokoro-only (an ElevenLabs fresh install stopped at cues).
+        self.assertIn("venv", rep.rows)
         self.assertNotIn("kokoro-model", rep.rows)
         self.assertIn("hyperframes", rep.rows)
 
