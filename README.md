@@ -25,7 +25,7 @@ The full planning trail (roadmap, requirements, research, per-phase plans, summa
 
 ## What it does
 
-Version 0.5.0. From one command you get, in the run folder's `deliver/`:
+Version 1.1.0. From one command you get, in the run folder's `deliver/`:
 
 - An H.264 MP4 ready for the web: fast start, loudness at -16 LUFS, metadata stripped.
 - WebP and JPEG posters taken from the final encode.

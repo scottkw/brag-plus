@@ -1,6 +1,6 @@
 {
   "name": "brag-plus",
-  "version": "0.5.0",
+  "version": "1.1.0",
   "description": "Make narrated product and hero videos from one command, from an animated mock-up, from real screenshots of a web or macOS app, or from a recorded session of a macOS app in a Tart VM (partly manual, set up once per app), with a privacy scan of every frame before delivery: an offline Kokoro voice-over or an optional ElevenLabs voice picked by ear, 16:9, 9:16 and square cuts from one narration, clip series with a tabbed player, re-opening a finished run, and optional site-hero wiring.",
   "author": { "name": "scottkw" },
   "homepage": "https://github.com/scottkw/brag-plus",

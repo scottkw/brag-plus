@@ -73,7 +73,7 @@ Two prior hand-built videos are the reference implementations. Both were built w
 
 ## Current State
 
-v1.1 shipped 2026-11-30 as plugin version 0.5.0: mock-up, screenshot and macOS VM recording modes, Kokoro and ElevenLabs voices, 16:9 / 9:16 / 1:1, series, re-open, hero wiring, a local privacy scan, 934 unit tests, and end-to-end harnesses for every mode. Known tech debt is listed in `.planning/milestones/v1.1-MILESTONE-AUDIT.md`.
+v1.1 shipped 2026-11-30 as plugin version 1.1.0 (bumped from 0.5.0 right after publishing so the plugin matches the milestone): mock-up, screenshot and macOS VM recording modes, Kokoro and ElevenLabs voices, 16:9 / 9:16 / 1:1, series, re-open, hero wiring, a local privacy scan, 934 unit tests, and end-to-end harnesses for every mode. Known tech debt is listed in `.planning/milestones/v1.1-MILESTONE-AUDIT.md`.
 
 ## Constraints
 

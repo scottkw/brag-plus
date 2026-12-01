@@ -2,7 +2,7 @@
 
 ## Milestones
 
-- ✅ **v1.1 Initial release** — Phases 1-6 (shipped 2026-11-30, plugin 0.5.0)
+- ✅ **v1.1 Initial release** — Phases 1-6 (shipped 2026-11-30, plugin 1.1.0)
 
 ## Phases
 
