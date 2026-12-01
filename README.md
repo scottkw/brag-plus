@@ -4,6 +4,19 @@ Narrated, web-ready product and hero videos from one command. brag-plus is a Cla
 
 Inspired by [/brag](https://github.com/latent-spaces/brag) by Shunit Haviv Hakimi (MIT). brag-plus is standalone; the adapted parts and the MIT notice are in [CREDITS.md](CREDITS.md).
 
+## Contents
+
+- [How it was built](#how-it-was-built)
+- [What it does](#what-it-does)
+- [How it works](#how-it-works)
+- [Install](#install) · [Use](#use) · [Update and uninstall](#update-and-uninstall)
+- [Requirements](#requirements)
+- [Where files live and cleanup](#where-files-live-and-cleanup)
+- [Limits and manual steps](#limits-and-manual-steps)
+- [Troubleshooting](#troubleshooting)
+- [Development](#development)
+- [Credits](#credits) · [License](#license)
+
 ## How it was built
 
 brag-plus was built with Claude Code using the [GSD](https://github.com/open-gsd/gsd-core) planning workflow. It generalizes two video pipelines the author had built by hand for earlier projects. The first made a narrated launch video as an animated HTML and GSAP mock-up, rendered with HyperFrames over an offline voice-over. The second made a product video recorded from a real app running in a Tart VM, with a ScreenCaptureKit window recorder, word-timed captions and a loudness-checked web encode. The interview-to-video flow was inspired by the /brag plugin's approach.
@@ -27,7 +40,7 @@ Version 0.5.0. From one command you get, in the run folder's `deliver/`:
 
 The pipeline runs in this order:
 
-1. Interview: topic, tone (seven presets or your own words), visual mode, voice, length (default about 30 s; a series is suggested past about 45 s), one or more formats, single video or series, and product website.
+1. Interview: topic, tone (one of seven presets: default, polished, yc-parody, chaotic, deadpan, cinematic, app-store; or your own words), visual mode, voice, length (default about 30 s; a series is suggested past about 45 s), one or more formats, single video or series, and product website.
 2. Setup: it checks the tools the chosen mode and voice need and installs each missing one only after its own yes, showing the download size first.
 3. Facts: it reads your project (and the product website, if you confirm one) and writes down facts; each narration line cites one.
 4. Plan and a scene-by-scene storyboard.
@@ -87,6 +100,24 @@ Results land in `brag-plus-runs/<date>-<slug>/deliver/` under your project. The 
 
 Claude stops to ask before each install, before any paid voice call, about each privacy-scan hit, before each VM step (create, boot, record, build a helper, download), and before it changes your site for the hero wiring.
 
+## Update and uninstall
+
+Update to the latest release:
+
+```
+claude plugin marketplace update brag-plus
+claude plugin update brag-plus@brag-plus
+```
+
+Uninstall:
+
+```
+claude plugin uninstall brag-plus@brag-plus
+claude plugin marketplace remove brag-plus
+```
+
+Uninstalling removes the plugin, not the tools and models it installed or the VMs it prepared; see [Where files live and cleanup](#where-files-live-and-cleanup).
+
 ## Requirements
 
 - Claude Code, on macOS with Apple Silicon and Homebrew.
@@ -94,6 +125,14 @@ Claude stops to ask before each install, before any paid voice call, about each 
 - Web app screenshots: Playwright and its headless browser (about 210 MB on disk, asked about separately).
 - macOS app screenshots: the Screen Recording permission for the app that runs Claude Code, which macOS makes you switch on yourself (the skill gives the steps and waits).
 - VM recording (optional, per app): Tart 2.41 or newer (installed through Homebrew after your yes, never upgraded for you), Xcode or the Command Line Tools to build two small helpers, about 60 GB of free disk (the macOS image alone is 30 to 35 GB), and macOS 15 or newer on Apple silicon. The default guest image is macOS 27, and a guest cannot be newer than the Mac running it, so on an older Mac pick an older image when the VM is prepared (from research, not checked on a live Mac here). It also needs the two permissions described under Limits, which only you can switch on.
+
+## Where files live and cleanup
+
+- **Your videos:** `brag-plus-runs/<date>-<slug>/` in your project. `deliver/` holds the finished files; the rest of the run folder (captures, renders, review frames, privacy-scan results) stays on your machine and is git-ignored.
+- **Tools and models:** the plugin's own data folder, `~/.claude/plugins/data/<plugin-id>/`: the Kokoro Python environment and model, the pinned HyperFrames install, Playwright, the built RecordWindow and input helpers, the signing keychain, and each prepared VM's keys and state. It survives plugin updates. Command-line tools (ffmpeg, whisper.cpp, webp, Node, pnpm, uv, Tart) are Homebrew packages and stay installed until you remove them with `brew uninstall`.
+- **Prepared VMs:** Tart VMs named `brag-plus-golden-<app>-<macOS>`. Ask Claude to remove one, or run the skill's `golden.sh remove --name <name>`; it deletes only a VM brag-plus created. Throwaway take copies (`brag-plus-run-*`) are deleted after every take.
+- **The macOS image cache** (30 to 35 GB under `~/.tart/cache/OCIs`) is shared with any other Tart VMs you have, so brag-plus never deletes it. Remove it yourself if you want the space back.
+- **The signing identity:** the skill's `build-helpers.sh ... teardown` removes the dedicated keychain. After that, the Screen Recording permission for RecordWindow must be given again.
 
 ## Limits and manual steps
 
@@ -115,6 +154,32 @@ Claude stops to ask before each install, before any paid voice call, about each 
 **Not run end to end live.** Square output, series and re-open have automated tests but were not run end to end through a live session.
 
 **Privacy scan.** It reads text with OCR and can miss very small or fast-moving text, so look at the frames too.
+
+## Troubleshooting
+
+- **"Screen Recording is not granted" or a black capture.** macOS asks you to re-confirm about once a month, and a sleeping or locked display records nothing. Wake and unlock the Mac, then switch RecordWindow (VM mode) or the app running Claude Code (macOS screenshots) on again in System Settings, Privacy & Security, Screen & System Audio Recording. Claude can show when the next re-confirmation is due.
+- **A VM step stops with "the host is not ready".** The message names the row: a locked or sleeping display, low disk space, or two macOS VMs already running (macOS allows two at a time). Fix that row and ask Claude to retry.
+- **A VM step stops on a leftover lock or copy.** This is a deliberate stop after an interrupted take. The message names the leftover and prints the command to delete it; brag-plus does not delete it for you.
+- **The input helper cannot type or click in the VM.** The switch for `sshd-keygen-wrapper` inside the VM is off: on macOS 27 it is under Privacy & Security, Device Control and Data Access; before 27, under Accessibility.
+- **A tool install was skipped.** Run `/brag-plus` again: the setup step lists what is still missing and asks again, one tool at a time.
+- **The privacy scan flags something.** Choose mask, capture again with demo data, or accept as shown. Nothing is delivered while a hit is unanswered.
+
+## Development
+
+The repository is the plugin: `.claude-plugin/` (manifest and marketplace), `skills/brag-plus/` (`SKILL.md`, `references/` loaded on demand, `scripts/`, bundled `assets/`, and the Swift helpers under `vm/`), `tests/`, and maintainer harnesses in `scripts/`. `.planning/` holds the full planning trail.
+
+Checks, from a Python 3.12 virtual environment in `./venv` with ruff and mypy:
+
+```
+venv/bin/python -m unittest discover -s tests      # unit tests (about 10 minutes)
+venv/bin/ruff check --select E,F,W,I,B,UP,ANN --target-version py310 .
+venv/bin/ruff format --check .
+venv/bin/mypy --strict skills/brag-plus/scripts tests
+claude plugin validate . --strict
+bash scripts/leak-scan.sh                          # also runs in CI (leak-guard)
+```
+
+End-to-end harnesses (they need the tools installed): `scripts/fixture-pipeline-test.sh` (mock-up pipeline on a fictional app), `scripts/shots-pipeline-test.sh` (screenshots), `scripts/vm-pipeline-test.sh` (VM post-processing on synthetic footage; `--session` adds the take runner against a stand-in Tart), `scripts/series-player-test.sh` (series player in a browser), `scripts/e2e-live-test.sh` (one real headless `/brag-plus` session), and `scripts/clean-install-test.sh` (install into a throwaway profile).
 
 ## Credits
 
