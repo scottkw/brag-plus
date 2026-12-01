@@ -45,7 +45,7 @@ covered_files:
   - skills/brag-plus/scripts/timing.py
   - tests/test_deliver.py
   - tests/test_review.py
-covered_digest: "v4:sha256:d543314b411d54c3a621eeb37d50e1b7eb1b8eeef03bc6646ff07d880c567d1e"
+covered_digest: "v4:sha256:bea65575423d42599e59856a6d9a6873fc54e8249a0ebb314144483c6f411299"
 behavior_unverified: 0
 overrides_applied: 1
 overrides:
@@ -54,6 +54,7 @@ overrides:
     accepted_by: "owner"
     accepted_at: "2026-11-29T18:00:00Z"
 re_verification:
+  note: "fingerprint refreshed after Phase 6 scrub (text-only); also absorbs the pre-Phase-6 one-line VM-03 wording fix in README.md/SKILL.md (083efc4) and the tools.json venv needed_for kokoro->all fix (strengthens SETUP-03)"
   previous_status: passed
   previous_score: 5/5
   gaps_closed: []

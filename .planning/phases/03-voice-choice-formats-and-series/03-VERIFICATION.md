@@ -38,7 +38,7 @@ covered_files:
   - skills/brag-plus/scripts/shapes.py
   - skills/brag-plus/scripts/stages.py
   - skills/brag-plus/scripts/wire_hero.py
-covered_digest: "v4:sha256:c18cd062453df9cd9690bd9c15fcc52870c89f0b2789b76cf6981836bac42d98"
+covered_digest: "v4:sha256:9ae0995503c2e096ec42b2dd772ed3213bcb2a1ca0b0b0ad07e6ed9ecc0f4668"
 behavior_unverified: 0
 overrides_applied: 4
 overrides:
@@ -59,6 +59,7 @@ overrides:
     accepted_by: "project owner (chat, 2026-11-30: \"3 yes\")"
     accepted_at: "2026-11-30T23:40:00Z"
 re_verification:
+  note: "fingerprint refreshed after Phase 6 scrub (text-only)"
   previous_status: passed
   previous_score: 9/12
   reason: "Report went stale: Phases 4 and 5 edited 12 covered source files (manifest.py, stages.py, review.py, encode.py, scaffold.py, series.py, wire_hero.py, SKILL.md, plugin metadata, both harnesses)."
