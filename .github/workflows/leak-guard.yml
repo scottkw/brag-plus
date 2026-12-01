@@ -29,4 +29,5 @@ jobs:
           "$RUNNER_TEMP/venv/bin/python" -I skills/brag-plus/scripts/build_assets_manifest.py --check
       - name: Asset manifest tests
         run: |
-          "$RUNNER_TEMP/venv/bin/python" -I -m unittest discover -s tests -v
+          # Only the asset-manifest tests: the full suite needs macOS tools (ffmpeg, osascript, Swift) and runs locally.
+          "$RUNNER_TEMP/venv/bin/python" -I -m unittest discover -s tests -p "test_build_assets_manifest.py" -v
