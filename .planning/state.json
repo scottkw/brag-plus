@@ -31,13 +31,13 @@
     {
       "number": "6",
       "name": "README and pre-publish scrub",
-      "status": "pending"
+      "status": "complete"
     }
   ],
   "next": {
-    "command": "/gsd-progress --next",
-    "label": "Advance to the next step (plan phase 05.1)",
-    "reason": "Phase 6 of 7 — needs a plan"
+    "command": "/gsd-new-milestone",
+    "label": "Start a new milestone",
+    "reason": "All phases complete — start a new milestone"
   },
-  "updated_at": "2026-11-30T22:50:36.353Z"
+  "updated_at": "2026-12-01T04:32:13.508Z"
 }

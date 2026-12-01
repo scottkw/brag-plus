@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Voice choice, formats, and series** - ElevenLabs and voice audition, 16:9 / 9:16 / square, clip series with tabbed player, re-open a run (completed 2026-11-29)
 - [x] **Phase 4: Screenshot mode and privacy gate** - Videos from real web and macOS screenshots, with a leak scan before delivery (completed 2026-11-30)
 - [x] **Phase 5: Tart VM recording** - Plain-language demo scripted, driven, and recorded in a macOS Tart VM, with retakes and safe cleanup (completed 2026-11-30)
-- [ ] **Phase 6: README and pre-publish scrub** - Comprehensive README crediting `/brag`, and a clean-history grep so the repo can go public
+- [x] **Phase 6: README and pre-publish scrub** - Comprehensive README crediting `/brag`, and a clean-history grep so the repo can go public (completed 2026-11-30)
 
 ## Phase Details
 
@@ -179,7 +179,7 @@ Plans:
   2. The README credits `/brag` and its author, Shunit Haviv Hakimi, prominently near the top with a link
   3. A grep over the whole git history for home paths, local repo references, usernames, hostnames, keychain paths, and the email address returns empty, and shipped code uses only `<skill-dir>`, `$HOME`, or relative paths
   4. After the scrub, a fresh clone of the repo still installs into a clean profile with `/brag` absent and starts `/brag-plus`
-**Plans:** 4/4 plans executed
+**Plans:** 4/4 plans complete
 
 Plans:
 **Wave 1**
@@ -206,4 +206,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. Voice choice, formats, and series | 6/6 | Complete    | 2026-11-29 |
 | 4. Screenshot mode and privacy gate | 5/5 | Complete    | 2026-11-30 |
 | 5. Tart VM recording | 8/8 | Complete    | 2026-11-30 |
-| 6. README and pre-publish scrub | 4/4 | In Progress | - |
+| 6. README and pre-publish scrub | 4/4 | Complete    | 2026-11-30 |

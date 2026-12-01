@@ -71,8 +71,8 @@
 
 ### Release
 
-- [ ] **REL-01**: A comprehensive README covers how brag-plus was built (Claude Code + GSD, from the author's two earlier hand-built video pipelines), what it's for, how it works, how to install it, and how to use it, and credits `/brag` and its author prominently
-- [ ] **REL-02**: Before the repo goes public, tracked files and git history contain no machine-specific paths, usernames, hostnames, keychain paths, or email (whole-history grep returns empty)
+- [x] **REL-01**: A comprehensive README covers how brag-plus was built (Claude Code + GSD, from the author's two earlier hand-built video pipelines), what it's for, how it works, how to install it, and how to use it, and credits `/brag` and its author prominently
+- [x] **REL-02**: Before the repo goes public, tracked files and git history contain no machine-specific paths, usernames, hostnames, keychain paths, or email (whole-history grep returns empty)
 
 ## v2 Requirements
 
@@ -147,8 +147,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DELIV-06 | Phase 3 | Complete |
 | DELIV-07 | Phase 4 | Complete |
 | DELIV-08 | Phase 2 | Complete |
-| REL-01 | Phase 6 | Pending |
-| REL-02 | Phase 6 | Pending |
+| REL-01 | Phase 6 | Complete |
+| REL-02 | Phase 6 | Complete |
 
 **Coverage:**
 - v1 requirements: 43 total
