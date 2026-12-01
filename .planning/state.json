@@ -1,0 +1,43 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": "v1.1",
+  "phases": [
+    {
+      "number": "1",
+      "name": "Plugin skeleton, standalone assets, spikes",
+      "status": "complete"
+    },
+    {
+      "number": "2",
+      "name": "First narrated video (mock-up + Kokoro)",
+      "status": "complete"
+    },
+    {
+      "number": "3",
+      "name": "Voice choice, formats, and series",
+      "status": "complete"
+    },
+    {
+      "number": "4",
+      "name": "Screenshot mode and privacy gate",
+      "status": "complete"
+    },
+    {
+      "number": "5",
+      "name": "Tart VM recording",
+      "status": "complete"
+    },
+    {
+      "number": "6",
+      "name": "README and pre-publish scrub",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step (plan phase 05.1)",
+    "reason": "Phase 6 of 7 — needs a plan"
+  },
+  "updated_at": "2026-11-30T22:50:36.353Z"
+}

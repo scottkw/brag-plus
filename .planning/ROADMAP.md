@@ -179,7 +179,7 @@ Plans:
   2. The README credits `/brag` and its author, Shunit Haviv Hakimi, prominently near the top with a link
   3. A grep over the whole git history for home paths, local repo references, usernames, hostnames, keychain paths, and the email address returns empty, and shipped code uses only `<skill-dir>`, `$HOME`, or relative paths
   4. After the scrub, a fresh clone of the repo still installs into a clean profile with `/brag` absent and starts `/brag-plus`
-**Plans:** 3/4 plans executed
+**Plans:** 4/4 plans executed
 
 Plans:
 **Wave 1**
@@ -190,7 +190,7 @@ Plans:
 - [x] 06-03-PLAN.md — Tracer: scrub every tracked .planning file with the untracked map, remove the scan's last exclusion, whole tree clean
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 06-04-PLAN.md — Tracer: verified history bundle outside the repo, one-commit public root, owner checkpoint before the force push, fresh-clone validate and clean install; owner makes the repo public
+- [x] 06-04-PLAN.md — Tracer: verified history bundle outside the repo, one-commit public root, owner checkpoint before the force push, fresh-clone validate and clean install; owner makes the repo public
 **Research**: Skipped (owner decision 2026-11-30): plans read the codebase directly. History approach decided: fresh one-commit history after a verified private bundle (06-CONTEXT D-01).
 **Notes**: `.planning/` stays public and is scrubbed (06-CONTEXT D-02). The README skeleton and CREDITS start in Phase 1; this phase finishes and audits them.
 
@@ -206,4 +206,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. Voice choice, formats, and series | 6/6 | Complete    | 2026-11-29 |
 | 4. Screenshot mode and privacy gate | 5/5 | Complete    | 2026-11-30 |
 | 5. Tart VM recording | 8/8 | Complete    | 2026-11-30 |
-| 6. README and pre-publish scrub | 3/4 | In Progress | - |
+| 6. README and pre-publish scrub | 4/4 | In Progress | - |
