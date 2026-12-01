@@ -1,6 +1,6 @@
 ---
 phase: 04-screenshot-mode-and-privacy-gate
-verified: 2026-11-30T00:00:00Z
+verified: 2026-11-30T23:55:00Z
 status: passed
 score: 15/15 must-haves verified
 covered_files:
@@ -19,50 +19,48 @@ covered_files:
   - "scripts/shots-pipeline-test.sh"
   - "skills/brag-plus/SKILL.md"
   - "skills/brag-plus/assets/composition/scene-shot.skeleton.html"
+  - "skills/brag-plus/references/privacy-scan.md"
+  - "skills/brag-plus/references/screenshots.md"
   - "skills/brag-plus/scripts/capture_mac.py"
   - "skills/brag-plus/scripts/capture_web.cjs"
   - "skills/brag-plus/scripts/cues.py"
+  - "skills/brag-plus/scripts/deliver.py"
   - "skills/brag-plus/scripts/frame_scan.py"
   - "skills/brag-plus/scripts/manifest.py"
   - "skills/brag-plus/scripts/ocr.js"
+  - "skills/brag-plus/scripts/preflight.sh"
   - "skills/brag-plus/scripts/review.py"
   - "skills/brag-plus/scripts/shots.py"
   - "skills/brag-plus/scripts/stages.py"
   - "skills/brag-plus/scripts/windows.js"
-covered_digest: "v4:sha256:9e9bc67ecc5931c76b979ea16fab0d699860b41c3a79d4e51d2773456ee5a19c"
+  - "tests/test_frame_scan.py"
+  - "tests/test_manifest.py"
+  - "tests/test_shots.py"
+  - "tests/test_skill_routing.py"
+  - "tests/test_stages.py"
+covered_digest: "v4:sha256:e942cc6b1df96b6a6f9701f348a3d18816fdb96e344aef859a5d96d3b8aa78db"
 behavior_unverified: 0
 overrides_applied: 0
+re_verification:
+  previous_status: passed
+  previous_score: 15/15
+  reason: "Report went stale: Phase 5 changed covered code (stages.py gained a `record` stage and is_vm branches; manifest.py added `record` to STAGE_NAMES; SKILL.md grew, moving cited lines), and Phase 6 scrubbed text in the 04 docs. Public history was rewritten in Phase 6 (68fbac8), so the check is against HEAD 871b1b2 plus the working tree, not a diff from the Phase 4 head."
+  gaps_closed: []
+  gaps_remaining: []
+  regressions: []
+owner_signoff:
+  source: "04-UAT.md (status complete, 6/6 pass, owner, 2026-11-30)"
+  note: "The seven human_verification items of the previous report were resolved by the owner in 04-UAT.md tests 1-6 (scan recall on real footage is carried by test 3 plus the human frame review that 04-SECURITY names as the backstop). UAT test 6 (live --mac capture) is owner sign-off only; the orchestrator's own screencapture probes read black at sign-off time. Not re-run here (no live screen captures in this pass)."
 unverified_prohibitions:
   - statement: "MUST NOT treat a hit as decided without the user's own answer (04-03, judgment)"
-    note: "Enforced by a permission prompt (decide is not in allowed-tools) plus SKILL.md prose. The gate cannot tell who ran decide. Non-authoritative: human review recommended."
+    note: "Enforced by a permission prompt (decide not in allowed-tools, pinned by tests/test_skill_routing.py:106,225) plus SKILL.md:171-172 prose. The gate cannot tell who ran decide. Owner exercised the flow in 04-UAT.md test 3 (pass). Non-authoritative LLM verdict: not violated."
   - statement: "MUST NOT continue past a privacy-scan hit without the user's own answer, even when asked to go straight through (04-05, judgment)"
-    note: "Prose and permission prompt only. Same limit. In a run where permissions are bypassed, nothing in code stops the model from calling decide itself. Non-authoritative: human review recommended."
+    note: "Same mechanism and limit as above (SKILL.md:171). In a run with permissions bypassed nothing in code stops the model calling decide. Owner exercised in 04-UAT.md test 3 (pass). Non-authoritative."
   - statement: "MUST NOT send screenshots to a third-party screenshot or image service (04-02, judgment)"
-    note: "LLM-judge verdict: no network code in frame_scan.py, ocr.js, capture_mac.py or windows.js (grep for http, urllib, socket, curl, fetch: 0 hits). capture_web.cjs talks only to the user's own page. Non-authoritative."
+    note: "Re-checked: grep for http, urllib, socket, curl, fetch(, NSURLSession in frame_scan.py, ocr.js, capture_mac.py, windows.js returns 0 hits. capture_web.cjs only reaches vetted targets; refusals pinned by tests/test_shots.py:182-209,360,379,417,428,448 (44 tests OK). Non-authoritative but evidence-backed."
   - statement: "MUST NOT pre-approve frame_scan.py decide in SKILL.md allowed-tools (04-05, test tier)"
-    note: "Observed true now (0 matches for Bash(...frame_scan.py decide)), but the plan's guard was a one-off grep. No standing unit test pins it. CaptureConsentTests (tests/test_shots.py:725) pins only shots.py and capture_mac.py. Accepted as verified today, flagged because nothing keeps it true."
-human_verification:
-  - test: "Owner check 1, web screenshots. Watch $HOME/Desktop/brag-plus-phase4-check/e2e-screenshots-tidy-16x9.mp4."
-    expected: "Real Tidy screens, sharp (no upscaling blur), each pan arriving on what the narration is talking about at that moment."
-    why_human: "Whether a pan feels like it lands on the narrated element is a viewing judgment. Orchestrator observed that the live run's four rectangles each cover about two-thirds of the shot, so the pan for 'checked-off tasks sit at the bottom, dimmed' does not zoom to that row. I extracted the 9 s frame and it shows the whole card at about 1x."
-  - test: "Owner check 2, macOS screenshots. Watch tidy-mac.mp4 (a real window captured window-only). Say whether you want a run on one of your own apps before Phase 5."
-    expected: "A window-only capture with no desktop around it. If you want it, Claude runs it with you showing each screen."
-    why_human: "Real-app fit and the choice to run on your own app is the owner's. The live capture test errors today because the display is asleep."
-  - test: "Owner check 3, privacy scan. Look at planted-hit-L01-crop.png and the question Claude wrote out (mask, re-capture or accept). Watch tidy-masked.mp4 (rebuilt after the CR-01 word-box fix)."
-    expected: "The flow is clear, nothing ships until you answer, and accepting asks for your approval a second time."
-    why_human: "Clarity of the question and the second-consent prompt in a real interactive Claude Code session cannot be shown by a test. The prompt is the only thing between the model and decide."
-  - test: "Owner check 4, mock-up cuts. Watch e2e-mockup-tidy-16x9.mp4 and e2e-mockup-tidy-9x16.mp4."
-    expected: "They still look as in Phase 3."
-    why_human: "Visual regression judgment."
-  - test: "Owner check 5, Screen Recording. Read the grant steps in skills/brag-plus/references/screenshots.md and compare them with what System Settings shows on this Mac."
-    expected: "The steps match (Privacy and Security, Screen and System Audio Recording, turn on the app, quit and reopen, re-confirm later)."
-    why_human: "The wording of macOS 27 Settings and the weeks-later re-confirm prompt were never observed."
-  - test: "Re-run the live macOS capture with the display awake: python3 -m unittest tests.test_capture_mac (the Live case), or bash scripts/shots-pipeline-test.sh --mac."
-    expected: "The 'brag-plus capture test' window is captured at 2x, Vision reads 'Tidy capture fixture', and the shot is delivered."
-    why_human: "The test error is environmental (a plain screencapture returns an all-black image). I did not run it. Recorded evidence: 04-04 SUMMARY (two passes on 2026-11-29) and the frame I extracted from tidy-mac.mp4, which shows the titled window alone, rounded corners, no shadow."
-  - test: "Scan recall on real footage. Run the privacy scan over a real product demo (not the Tidy fixtures) and compare what it flags with what you can see."
-    expected: "Real emails, hostnames and tokens are flagged. False positives are tolerable."
-    why_human: "Vision's recall on small, fast or low-contrast text is not provable by a test. The 2 fps grid can miss text under 0.5 s. WR-06's relaxed token rule has an unmeasured false-positive rate. 04-SECURITY names the human frame review as the backstop."
+    note: "Now has wired enforcement: tests/test_skill_routing.py FORBIDDEN list (line 106 `frame_scan.py decide`, also `shots.py web` :107 and `capture_mac.py` :108-109) checked by test_nothing_that_must_ask_is_pre_approved (:225); module ran 13 tests OK. The previous report's 'no standing test' flag is closed."
+human_verification: []
 behavior_unverified_items: []
 coincidental_reliance_items: []
 ---
@@ -70,10 +68,23 @@ coincidental_reliance_items: []
 # Phase 4: Screenshot mode and privacy gate Verification Report
 
 **Phase Goal:** As a developer, I want a video built from real screenshots of my web or macOS app, so that viewers see what the product actually looks like without my personal data leaking.
-**Verified:** 2026-11-30
-**Status:** human_needed
-**Re-verification:** No, initial verification
-**Repo state:** HEAD d414877 (review fixes fa12701..7f2012e, CR-01 word boxes, d4ffb78 and 6e96bb8 included). Working tree has only untracked `.ignore`, `.planning/phases/05.1-*` and `.planning/state.json`.
+**Verified:** 2026-11-30T23:55:00Z
+**Status:** passed (owner sign-off in 04-UAT.md carried forward)
+**Re-verification:** Yes. Staleness refresh after Phase 5 code changes and the Phase 6 scrub.
+**Repo state:** HEAD 871b1b2. Working tree changes are outside Phase 4 code: 02/03/05 VERIFICATION.md, `assets/tools.json`, `references/reopen.md`, `tests/test_setup_scripts.py`, untracked `.ignore`.
+
+## Phase 5 regression check
+
+| Phase 5 change | Phase 4 concern | Finding |
+|----------------|-----------------|---------|
+| `stages.py:28` adds `record` to ORDER; `:46` `UPSTREAM["record"] = ()`; `:47` timing upstream gains `record` | Non-VM runs must not need or wait on `record` | `required()` skips it unless `is_vm` (`stages.py:279-280`); `upstream_of` keeps only required idents. `test_stages.py:412` asserts `record` absent for `mockup` and `screenshots`; `:493` a stray `record` stage on a non-VM run validates and adds no row. |
+| `stages.py:216-218,224-226` VM footage inputs for timing and compose | Screenshot compose inputs must still include the shot files | Screenshot branch intact at `stages.py:227-229` (`shots/shots.json`, `shots/plan.json`); `test_stages.py:329` passes (plan edit makes compose through deliver stale). |
+| `stages.py:448-454` VM next actions | Screenshot compose action | VM branch only when `is_vm`; non-VM falls through to `_compose_action`. |
+| `manifest.py:97-114` STAGE_NAMES gains `record` | Schema 3, leaks validation, schema 1/2 migration | `SCHEMA_VERSION = 3` unchanged (`manifest.py:81`); `validate_leaks` at `:330`; migration `:471-472` still adds `leaks: []`. `test_manifest.py` 40 tests OK. |
+| SKILL.md grew (VM rules and allowed-tools) | decide, `shots.py web`, `capture_mac.py` must not be pre-approved; scan rules still present | Allowed-tools `SKILL.md:6-49`: shots/scan rules at `:35-37` only; 0 matches for decide, `shots.py web` or `capture_mac.py` in lines 1-50. Consent and scan rules at `SKILL.md:168,171-173`. |
+| Privacy gate in VM mode | SC3 "every visual mode" | `review.py` and `frame_scan.py` and `deliver.py` contain no `visual_mode`/`is_vm`/`vm` branch: the scan gate is mode-independent. |
+
+No regression found.
 
 ## Goal Achievement
 
@@ -81,73 +92,66 @@ coincidental_reliance_items: []
 
 | # | Truth | Status | Evidence |
 |---|-------|--------|----------|
-| 1 | SC1: a narrated video from real web screenshots, captured with Playwright from a clean context, pan/zoom, narration landing on the screens it describes | VERIFIED | `capture_web.cjs:154-161` uses `browser.newContext` with `deviceScaleFactor`, `locale en-US`, `timezoneId UTC`, `reducedMotion reduce`, `serviceWorkers block` and no stored state. I re-ran `scripts/shots-pipeline-test.sh` (exit 0, "shots-pipeline: OK"). At each scene's hold time the encoded frame matches the `to` rectangle (S1 ssim(to)=0.9977 vs ssim(from)=0.9010; S2 0.9973 vs 0.8674). Same check for 9:16 and 1:1. I extracted the live e2e frame at 9 s: real Tidy UI, sharp. The "narration lands on the element" quality of a model-planned pan is left to owner check 1 (see Human Verification). |
-| 2 | SC2: the same from real screenshots of a macOS app, window-only with `screencapture` | VERIFIED (recorded evidence) | `capture_mac.py` runs `screencapture -x -o -t png -l<window id>` only (no `-R`, no `-m`, no full screen); `windows.js` uses `kCGWindowListOptionOnScreenOnly`; grant check, size check at 1x/2x with 2 pt slack, and blank check are present. Frame extracted from `tidy-mac.mp4`: titled "brag-plus capture test" window alone, no shadow. The live test errors today (display asleep) and I did not run it. 04-04 SUMMARY records two passes. See Human Verification. |
-| 3 | SC3: before any delivery, in every visual mode including mock-ups, frames are scanned and hits go to the user for a decision, never silently passed | VERIFIED | `review.py:365-376` calls `frame_scan.gate_reasons` unconditionally; `deliver.py:250-266` runs `review.py gate` first and writes nothing when it refuses. I re-ran `scripts/fixture-pipeline-test.sh` (exit 0): planted `ops@example.com` found as L01, undecided hit refused, missing scan refused, 9:16 unplanted scans clean. In shots-pipeline: the leaky app was flagged, blurred at the hit's box, rebuilt, scanned clean and delivered. |
-| 4 | frame_scan.py scans every review beat frame, a 2 fps grid and every comp raster; leaks.json bound to the encode sha256 | VERIFIED | `frame_scan.py` `expected_frames`, `comp_rasters` (png, jpg, webp, gif, avif; skip dirs top level only), `_scan` writes `encode_sha256`. |
-| 5 | Scanner failure exits 2 with no leaks.json; no path reports clean without a completed scan | VERIFIED | `scan()` unlinks leaks.json first and on every `ScanError`/OS error; CR-02 makes a scan with no recognized text anywhere fail closed. Unit tests cover it (suite run below). |
-| 6 | review.py gate refuses on a missing, stale, other-encode, other-coverage leaks.json or an undecided hit; non-accept refuses with a rebuild instruction | VERIFIED | `frame_scan.gate_reasons` checks each condition; fixture harness shows both refusals live. |
-| 7 | decide records choices in run.json schema 3 with excerpt and text hash only; the gate needs run.json and review.txt to agree | VERIFIED | `decide()` writes shape, encode sha, hit, kind, `excerpt()` (first and last 2 chars plus length), `text_sha256`. `_run_json_reasons` cross-checks. Fixture harness greps run.json for the planted email: absent. `manifest.py` has `SCHEMA_VERSION = 3`; no other manifest command writes `leaks`. |
-| 8 | Schema 1 and 2 run.json still open; review stage v2; screenshot-mode compose inputs; series clips start with empty leaks | VERIFIED | Tests present and passing: `test_manifest.py` leaks validation and migration, `test_stages.py:310` and `:319`, `test_series.py:153`. |
-| 9 | shots.py web vets targets: http loopback only, https needs public addresses, no userinfo or other schemes, redirects and cross-origin refused | VERIFIED | `shots.py` `vet_target`/`vet_origin` use `fetch_site.address_refused`; `capture_web.cjs` aborts cross-origin navigation in the route handler, pins DNS for named https hosts (WR-01), guards subrequests on loopback pages (WR-02), closes WebSockets except loopback to loopback. Tests at `test_shots.py:187-448`. |
-| 10 | compose moves only a wrapper div with one `fromTo` of x, y, scale; img never animated | VERIFIED | `shots.py:591` `tl.fromTo("#<prefix>-pan", ...)`; skeleton styles `.pan` and `.pan img` as a static 100% fill with GSAP targeting only the wrapper. |
-| 11 | 9:16 stacks context above focus inside the safe zone; 1:1 one panel | VERIFIED | shots-pipeline: `shape_guard` layout ok for 9:16 and 1:1; 9:16 focus ssim 0.9997 and 0.9994, context ssim 0.998; 1:1 focus 0.9997 and 1.0. |
-| 12 | No zoom upscales source pixels; clamp marked `upscale_clamped` | VERIFIED | `shots.py:660` records the flag; clamp described in `screenshots.md:71`; covered by unit tests in `test_shots.py`. |
-| 13 | shots.py mask blurs a box in place and records box and new sha | VERIFIED | Run live in shots-pipeline ("shots: blurred [1169, 637, 279, 53]"). Frame from `tidy-masked.mp4` at 9 s: the email is fully covered. The visible "as" in "Signed in as" is a word edge, not part of the address. |
-| 14 | capture_mac.py: window-only, exit 4 with numbered steps when not granted, exit 5 listing only app names; preflight and install cover playwright, browser and screen-recording | VERIFIED | `capture_mac.py` `apps` and `shot` print owner names only; titles compared in memory. `preflight.sh:170-173` uses `windows.js`. `GRANT_STEPS` text matches `screenshots.md:97-99`. |
-| 15 | /brag-plus routes screenshot mode and the scan; plugin.json and marketplace.json 0.4.0; CREDITS lists Playwright and its browser; decide not pre-approved | VERIFIED | `SKILL.md` allowed-tools hold `shots.py compose *`, `shots.py mask *`, `frame_scan.py scan *` and nothing for `decide`, `shots.py web` or `capture_mac.py`. `plugin.json` version 0.4.0. `CREDITS.md:130-133`. The headless e2e (screenshots and mock-up legs) was run by the orchestrator after 6e96bb8 and I did not re-run it (it needs a logged-in claude and spends money). |
+| 1 | SC1: narrated video from real web screenshots, Playwright clean context, pan/zoom landing on the described screens | VERIFIED | `capture_web.cjs:154-161` (`newContext`, `deviceScaleFactor`, `timezoneId UTC`, `reducedMotion reduce`, `serviceWorkers block`). Re-ran `bash scripts/shots-pipeline-test.sh`: exit 0, `shots-pipeline: OK`; S1 hold ssim(to)=0.9977 vs ssim(from)=0.9010, S2 0.9973 vs 0.8674. Pan quality on live plans signed off in 04-UAT.md test 1. |
+| 2 | SC2: same from macOS app screenshots, window-only `screencapture` | VERIFIED (recorded evidence + owner sign-off) | `capture_mac.py:172` runs `screencapture -x -o -t png -l<id>` only; `windows.js:17` `kCGWindowListOptionOnScreenOnly`; `preflight.sh:186` uses `windows.js`. Live `--mac` leg not re-run (constraint); 04-04 SUMMARY records two passes; 04-UAT.md tests 2 and 6 pass by owner. |
+| 3 | SC3: before any delivery, in every visual mode, frames scanned and hits go to the user, never silently passed | VERIFIED | `review.py:374-376` calls `frame_scan.gate_reasons` unconditionally; `deliver.py:250-270` runs `review.py gate` first and writes nothing on refusal. Re-ran `bash scripts/fixture-pipeline-test.sh`: exit 0; planted email found as L01; refusals for verdict FAIL, other encode, undecided hit, hit marked mask, run.json/review.txt disagreement, missing scan, stale review, missing review.txt. Shots harness: leaky app flagged, blurred, rebuilt, scanned clean, delivered. |
+| 4 | Scan covers every review beat frame, a 2 fps grid and every comp raster; leaks.json bound to encode sha256 | VERIFIED | `frame_scan.py:126-138` `expected_frames`; `:141-148` `comp_rasters` (SKIP_DIRS top level only, `:73`); `:470` writes `encode_sha256`. |
+| 5 | Scanner failure exits 2 with no leaks.json | VERIFIED | `frame_scan.py:330` unlinks first; `:375` unlinks again on `ScanError`/OS error and returns 2. `test_frame_scan.py` 45 tests OK. |
+| 6 | Gate refuses missing, stale, other-encode, other-coverage leaks.json or undecided hit | VERIFIED | `frame_scan.py:574-624` (`gate_reasons`: schema/engine, `encode_sha256`, mtime, frame coverage, `_run_json_reasons` at `:540`). Fixture harness refusals above. |
+| 7 | decide writes run.json schema 3 with excerpt and text hash only; gate cross-checks run.json and review.txt | VERIFIED | `frame_scan.py:479` `excerpt`, `:486-530` `decide` (shape, encode sha, hit, `text_sha256` at `:517`); `:540` `_run_json_reasons`. Harness logs show `op…om (15 chars)` only. |
+| 8 | Schema 1/2 run.json still open; review stage v2; screenshot compose inputs; series clips start with empty leaks | VERIFIED | `stages.py:60` review version 2; `test_stages.py:305` (review before scan is stale), `:329`; `test_manifest.py`, `test_series.py` (27 OK). |
+| 9 | `shots.py web` vets targets: loopback http only, https public only, cross-origin refused | VERIFIED | `shots.py:251-296` (`vet_origin`, `vet_target`, `address_refused`); tests `test_shots.py:182-209,360,379,417,428,448`. |
+| 10 | Compose moves only a wrapper div with one `fromTo` | VERIFIED | `shots.py:591` `tl.fromTo("#<prefix>-pan", ...)`; `:579` fades panels only. |
+| 11 | 9:16 stacks context above focus in safe zone; 1:1 one panel | VERIFIED | Shots harness: `shape_guard` layout ok 9:16 and 1:1; 9:16 focus ssim 0.9997/0.9994, context 0.9982; 1:1 0.9997/1.0. |
+| 12 | No zoom upscales source pixels; `upscale_clamped` recorded | VERIFIED | `shots.py:660`; `references/screenshots.md:69-71`. |
+| 13 | `shots.py mask` blurs a box in place and records it | VERIFIED | `shots.py:714-745`; harness: `shots: blurred [1169, 637, 279, 53] in leaky`, then `delivered tidy-masked`. |
+| 14 | `capture_mac.py` window-only, exit 4 with grant steps, app names only; preflight covers playwright/browser/screen-recording | VERIFIED | `capture_mac.py:40` `GRANT_STEPS`, `:184` exit 4 with steps; steps match `references/screenshots.md:97`; `preflight.sh:186`. |
+| 15 | /brag-plus routes screenshot mode and the scan; CREDITS lists Playwright and browser; decide not pre-approved | VERIFIED | `SKILL.md:88,109,140` routing; `SKILL.md:35-37` only compose/mask/scan pre-approved; `test_skill_routing.py:225` pins decide/web/capture as must-ask. `CREDITS.md:130-131`. Plugin version is now 0.5.0 (`.claude-plugin/plugin.json:3`), superseding Phase 4's 0.4.0 by the Phase 6 release. |
 
-**Score:** 15/15 truths verified, 0 present but behavior-unverified. The status is `human_needed` because of the items below, not because of a failed truth.
+**Score:** 15/15 truths verified, 0 present but behavior-unverified.
 
 ### Requirements Coverage
 
 | Requirement | Source Plans | Description | Status | Evidence |
 |-------------|--------------|-------------|--------|----------|
-| SHOT-01 | 04-02, 04-04, 04-05 | Video from real web-app screenshots (Playwright), pan/zoom | SATISFIED | Truths 1, 9-13; shots-pipeline run. |
-| SHOT-02 | 04-04, 04-05 | Video from real macOS-app screenshots (`screencapture`), pan/zoom | SATISFIED on recorded evidence | Truths 2, 14. Live re-run is a human item (display asleep). |
-| DELIV-07 | 04-01, 04-03, 04-05 | Frames scanned for emails, hostnames, tokens before delivery; hits flagged | SATISFIED | Truths 3-8; fixture and shots harnesses. |
+| SHOT-01 | 04-02, 04-04, 04-05 | Video from real web-app screenshots, pan/zoom | SATISFIED | Truths 1, 9-13; shots harness re-run. |
+| SHOT-02 | 04-04, 04-05 | Video from real macOS-app screenshots, pan/zoom | SATISFIED (recorded evidence + owner UAT) | Truths 2, 14. |
+| DELIV-07 | 04-01, 04-03, 04-05 | Frames scanned for emails, hostnames, tokens before delivery; hits flagged | SATISFIED | Truths 3-8; fixture and shots harnesses re-run. |
 
-All three IDs appear in PLAN frontmatter and in REQUIREMENTS.md. No orphaned requirements for Phase 4. REQUIREMENTS.md still shows these three as `[ ]` and "Pending", and ROADMAP shows "4/5 plans executed"; the orchestrator updates those at phase close.
+No orphaned requirements.
 
 ### Behavioral Spot-Checks and Probes
 
 | Behavior | Command | Result | Status |
 |----------|---------|--------|--------|
-| Unit suite | `python3 -m unittest discover -s tests` | Ran 640 tests, 1 error: `test_capture_mac.Live` ("screencapture failed: could not create image from window"). Matches the orchestrator. | PASS (environmental error only) |
-| Web screenshot pipeline with pixel checks, mask flow, 16:9 and 9:16 delivery | `bash scripts/shots-pipeline-test.sh` | exit 0, `shots-pipeline: OK` | PASS |
-| Planted leak, refusals, accept path, 9:16 clean | `bash scripts/fixture-pipeline-test.sh` | exit 0, `fixture-pipeline: OK` | PASS |
+| Targeted units | `venv/bin/python -m unittest discover -s tests -p "test_<x>.py"` for shots, frame_scan, manifest, stages, review, series, deliver, skill_routing | 44, 45, 40, 29, 55, 27, 28, 13 tests, all OK | PASS |
+| Web screenshot pipeline, pixel checks, mask, 16:9/9:16 delivery | `bash scripts/shots-pipeline-test.sh` | exit 0, `shots-pipeline: OK` | PASS |
+| Planted leak, gate refusals, accept path | `bash scripts/fixture-pipeline-test.sh` | exit 0, `fixture-pipeline: OK` | PASS |
 | Repo leak guard | `bash scripts/leak-scan.sh` | `leak-scan: clean` | PASS |
-| No network code in the scan and capture helpers | grep for http, urllib, socket, curl, fetch, NSURLSession | 0 hits | PASS |
-| decide not pre-approved | grep `Bash(.*frame_scan.py decide` in SKILL.md | 0 matches | PASS |
-| Live macOS capture | not run (display asleep) | n/a | SKIP, human item |
+| No network code in scan/capture helpers | grep http, urllib, socket, curl, fetch(, NSURLSession | 0 hits | PASS |
+| decide not pre-approved | `test_skill_routing.py:225` + grep of SKILL.md lines 1-50 | OK, 0 matches | PASS |
+| Live macOS capture (`test_capture_mac`, `--mac`) | not run (no live screen captures in this pass) | n/a | SKIP; owner UAT test 6 |
 
-I did not run the headless live e2e, nor `--mac`.
+Full unit suite is run by the orchestrator, not here.
 
 ### Anti-Patterns Found
 
-No `TBD`, `FIXME` or `XXX` markers in the phase's script or reference files. No stubs: every listed artifact has substantive code that is wired and exercised by a harness.
+No `TBD`/`FIXME`/`XXX` debt markers in Phase 4 files (the only `XXX` hits are `mktemp` templates in the harnesses). No stubs.
 
 | Item | Severity | Impact |
 |------|----------|--------|
-| 04-REVIEW Info findings IN-01..IN-04 were out of scope for the fix pass and are untouched (mask drops unknown record fields; some malformed-file errors escape as tracebacks; the leak-record rule rests on prose; hit ids stop at L999 and the apps list shows other apps' names) | Info | None block the goal. IN-03 relates to the flagged prohibitions above. |
-| `command -v python3` is denied in headless runs (not in allowed-tools; SKILL.md:68 and planning.md:41 tell the model to run it before the venv exists) | Info | Both live runs recovered. A one-line pre-approval or a fixed path would remove it. |
-
-### Orchestrator-observed follow-ups, not blockers
-
-- Gentle pans: the planning guidance in `references/screenshots.md` could push harder for a `to` rectangle that frames the named element. The mechanism is proven by the SSIM check. Only the live plan quality is weak.
-- `command -v python3` denial in headless runs (above).
-- tidy-masked.mp4 on the Desktop was rebuilt after the CR-01 word-box fix, so owner check 3 can be read as final.
-- The live session read the shot at 2880x1620 once and 3840x2160 once; the viewport is the model's choice within 320 to 3840.
+| 04-REVIEW Info IN-01..IN-04 still untouched | Info | Not blocking (unchanged from previous report). |
+| `command -v python3` not pre-approved while `SKILL.md:79` and `references/planning.md:41` tell the model to run it before the venv exists | Info | Headless runs recovered; carried forward (the previous report's `SKILL.md:68` is now `:79`). |
 
 ### Deferred Items
 
-None. No later milestone phase covers these gaps (Phase 5 and 05.1 are VM recording; Phase 6 is README and scrub).
+None.
 
 ### Gaps Summary
 
-No gaps. Every roadmap success criterion and every plan must-have resolves to VERIFIED by code reading plus re-run harnesses. Status is `human_needed` for three reasons. First, the five owner end-of-phase questions in 04-05-SUMMARY are still unanswered. Second, the live macOS capture could not be re-run here. Third, there are four flagged prohibitions (the top three are judgment-tier, and the fourth is a test-tier prohibition with no standing test) and one backstop-style truth, scan recall on real footage, which no test can prove. None of these is silently passed.
+No gaps and no regressions from Phase 5. The `record` stage and VM branches are gated on `is_vm`, the screenshot compose inputs are intact, schema stays 3, the privacy gate has no mode bypass, and decide is not pre-approved, which is now pinned by a standing test. Both maintainer harnesses pass on the current tree. The human items of the previous report were signed off by the owner in 04-UAT.md (6/6), so `human_verification` is empty. The three judgment-tier prohibitions remain non-authoritative LLM verdicts (not violated), listed in `unverified_prohibitions` for visibility. The two about decide were exercised by the owner in UAT test 3.
 
 ---
 
-_Verified: 2026-11-30_
+_Verified: 2026-11-30T23:55:00Z_
 _Verifier: Claude (gsd-verifier)_
