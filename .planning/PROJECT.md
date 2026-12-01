@@ -17,15 +17,18 @@ From one command, a user gets a narrated, web-ready product video built from wha
 - ✓ Voice by ear (Kokoro, or ElevenLabs when a key is set: cost shown and exact-character approval before any paid call, commercial-use gate; built against a mock server only, no live key), 16:9 / 9:16 / square from one narration (9:16 re-laid out, never cropped), clip series with an external strict-CSP tabbed `player.js`, re-open a run and re-run only affected stages, ask-first site hero wiring for static/Astro/Vite/Next — Phase 3
 - ✓ Screenshot mode: web pages captured with Playwright 1.65.1 (fresh 2x context, masks, address vetting) and single macOS windows with `screencapture -l`, animated with pan/zoom in 16:9 / 9:16 / 1:1; a local Apple Vision privacy scan of every frame and composition image in every mode, with each hit (email, host, token) decided by the user (mask / re-capture / accept) via a non-pre-approved `decide` and recorded in run.json schema 3 — Phase 4
 
+- ✓ VM recording mode: Claude scripts a demo from plain words, drives a macOS app in a disposable clone of a per-app golden Tart VM (tartw.sh allowlist and creation registry, never touches VMs it did not create), records the Tart window with a self-signed ScreenCaptureKit helper, reviews frames, retakes up to 3 (a 4th only on the user's yes), composites cursor, keycaps and per-beat zoom in 16:9 / 9:16 / 1:1; web apps are a Safari scene in the same golden; guided grants with due dates; proven by one owner-present live smoke test on macOS 27 (6 live-only bugs fixed) — v1.1 (Phase 5)
+- ✓ Comprehensive README (how built, what/how, install, use, update/uninstall, files and cleanup, troubleshooting, development, honest limits) crediting `/brag` and Shunit Haviv Hakimi at the top; pre-publish scrub of every tracked file including `.planning/`, identity-aware leak scan with `--history`, fresh one-commit public history with the full private history in a verified local bundle — v1.1 (Phase 6)
+
 ### Active
 
-- [ ] Standalone: works with `/brag` not installed. It has its own planning/storyboard/tone guidance, HyperFrames composition flow, and licensed music/SFX. It credits `/brag` and its author as inspiration in README, plugin metadata, and CREDITS. Any MIT-licensed text or code adapted from `/brag` carries its license notice
-- [ ] Visual mode 1 — mock-ups: HTML/GSAP recreations of the UI (the approach `/brag` popularized; how the Reference A video was made)
-- [ ] Visual mode 3 — Tart VM recording: Claude scripts the demo from a plain-language description, drives it in the VM, records, reviews frames, retakes (up to ~3x). Targets: macOS apps, web apps in a browser in the VM, and Linux VMs
-- [ ] Narration timed to visuals (word timings via Whisper), music bed ducked under voice
-- [ ] Formats 16:9, 9:16, square for VM-recorded footage (mock-ups done in Phase 3, screenshots in Phase 4)
-- [ ] Comprehensive README.md, finished before the milestone closes. It covers how the skill was built (Claude Code + GSD, derived from the author's two earlier hand-built video pipelines), what it's for, how it works (modes, voice, pipeline), how to install it, and how to use it. The install section gives both the manual commands (`claude plugin marketplace add` + `claude plugin install`) and a copy-paste prompt the reader can give Claude Code to install it for them. It credits `/brag` and its author prominently as the skill that inspired it
-- [ ] Pre-publish scrub, done before the repo goes public. Remove everything specific to this machine from tracked files and git history: absolute home paths (`/Users/<name>/...`), local repo references (`~/dev/<project>`), username/hostnames, keychain/app-support paths, and the email address. Shipped code uses `<skill-dir>`, `$HOME`, or relative paths only. Verified by a grep over the whole history that comes back empty
+Candidates for the next milestone (none committed yet):
+
+- [ ] Linux VM recording (VM-04): an X input driver (xdotool or similar), a Linux golden builder, cursor/keycap overlays from that driver's log; recording itself is content-blind and already works
+- [ ] Golden VM switches off auto-capitalisation, spelling correction and smart punctuation (seen live: typed text was capitalised)
+- [ ] Run VM post-processing (cursor, keycaps, zoom) on a real take, and a web-in-VM (Safari) take, live
+- [ ] Declarative scene step format so VM scenes no longer run as unsandboxed bash on the host (review WR-10)
+- [ ] Prove the middle-wildcard allowed-tools rules against the live permission prompt
 
 ### Out of Scope
 
@@ -68,6 +71,10 @@ Two prior hand-built videos are the reference implementations. Both were built w
 
 **`/brag` facts:** v0.6.0, HyperFrames-based, tones (default, polished, yc-parody, chaotic, deadpan, cinematic, app-store), formats landscape/vertical/square, 15–25 s default with `--duration` override, `--voice` opt-in Kokoro-only. On Opus 5.5 / Sonnet 5.5 / Fable 5.2 it auto-switches to `/brag-slim` unless `--full` or `--voice` is passed. Ships CC-BY ende.app music and Kenney CC0 SFX.
 
+## Current State
+
+v1.1 shipped 2026-11-30 as plugin version 0.5.0: mock-up, screenshot and macOS VM recording modes, Kokoro and ElevenLabs voices, 16:9 / 9:16 / 1:1, series, re-open, hero wiring, a local privacy scan, 934 unit tests, and end-to-end harnesses for every mode. Known tech debt is listed in `.planning/milestones/v1.1-MILESTONE-AUDIT.md`.
+
 ## Constraints
 
 - **Platform**: macOS on Apple Silicon host — Tart and ScreenCaptureKit require it
@@ -76,7 +83,7 @@ Two prior hand-built videos are the reference implementations. Both were built w
 - **Licensing**: Bundled/used music and SFX must be properly licensed and credited (CC-BY attribution carried into deliverables)
 - **Installs**: Every tool install gated by its own user confirmation
 - **Manual steps**: macOS privacy grants (Screen Recording, Accessibility) cannot be automated — the skill must guide the user through them
-- **Publishing**: The GitHub repo (`scottkw/brag-plus`) stays private until the pre-publish scrub passes. Planning docs currently reference local paths
+- **Publishing**: The GitHub repo (`scottkw/brag-plus`) went public after the v1.1 pre-publish scrub; every later commit uses the GitHub noreply identity and must pass `scripts/leak-scan.sh --history`
 - **Privacy**: Videos are made to be shared — no real personal data, hostnames, or secrets on screen (both prior projects anonymized hosts)
 
 ## Key Decisions
@@ -84,21 +91,24 @@ Two prior hand-built videos are the reference implementations. Both were built w
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Assets bundled by copying `/brag`'s CC BY music and CC0 Kenney SFX at build time (ende.app and kenney.nl block automation; owner never downloads assets by hand) | Owner: "the skill is supposed to handle the music"; still no runtime read of `/brag` | ✓ Good |
-| Standalone, not dependent on `/brag` (reversed earlier "build on /brag") | User's choice after research showed `/brag`'s slim auto-switch, 25 s cap, and single-provider voice would fight brag-plus. Still credit `/brag` and its author | — Pending |
-| Three visual modes (mock-up, screenshot, Tart VM) | User wants both prior approaches plus true screenshots | — Pending |
-| Tart VM covers macOS, web, and Linux targets | User chose all targets | — Pending |
+| Standalone, not dependent on `/brag` (reversed earlier "build on /brag") | User's choice after research showed `/brag`'s slim auto-switch, 25 s cap, and single-provider voice would fight brag-plus. Still credit `/brag` and its author | ✓ Good — clean-install test passes with `/brag` absent |
+| Three visual modes (mock-up, screenshot, Tart VM) | User wants both prior approaches plus true screenshots | ✓ Good — all three share one review, privacy and delivery gate (v1.1 audit) |
+| Tart VM covers macOS, web, and Linux targets | User chose all targets | ⚠️ Revisit — macOS and web (Safari scene) shipped in v1.1; Linux moved to v2 because recording is content-blind but driving a Linux guest is new work (owner, 2026-11-30) |
 | Kokoro default + ElevenLabs optional | Free offline default; paid quality when key present. Goes beyond `/brag`'s Kokoro-only voice | ✓ Good — Phase 3; ElevenLabs verified against a mock server only (owner has no key) |
-| Claude scripts VM demos (not user-performed) | Proven Reference B approach; repeatable retakes | — Pending |
+| Claude scripts VM demos (not user-performed) | Proven Reference B approach; repeatable retakes | ✓ Good — live smoke take recorded from a scripted scene (Phase 5) |
 | Stop at MP4 + poster + captions + embed snippet; site wiring optional on ask; no R2 | User's finish line | ✓ Good — wiring is plan/apply, hash-bound, reversible, never runs git (Phase 3) |
 | Single video or clip series, any length | User's discretion, including > 25 s | ✓ Good — series are clip runs plus an external `player.js`/`player.css` (Reference B style, strict CSP, no iframe) (Phase 3) |
-| Per-tool install confirmation | User's choice | — Pending |
+| Per-tool install confirmation | User's choice | ✓ Good — the managed venv is now a per-tool row for every run (audit fix) |
 | GitHub Actions CI disabled for now (`gh workflow disable leak-guard`); the same checks run locally | Private-repo Actions blocked by account billing; owner chose to leave CI off until later (2026-11-29). Re-enable with `gh workflow enable leak-guard` | — Pending |
 | Speed-ups for Phases 2–6 (2026-11-29): one plan-check pass (orchestrator fixes blockers, no planner revision loops); no separate research for Phases 4 and 6; Phases 3 and 4 execute in parallel after Phase 2; Phase 5 split — macOS core now, web-in-VM (VM-03) and Linux (VM-04) deferred to a follow-up phase | Owner found the estimate (15–20 h) excessive; Phase 1 time was mostly process overhead | — Pending |
 | Paid ElevenLabs call never retried after a 5xx; 429 still retried up to 3× (assumed unbilled, unverified live) | Prevent billing past the approved character count (review WR-07) | — Pending live check |
 | Privacy scan uses Apple Vision through osascript (no OCR install); a scan that cannot run blocks delivery, with no self-attestation bypass | Nothing extra for any user to install; a shared video cannot be unshared | ✓ Good — Phase 4 |
 | Captures (`shots.py web`, `capture_mac.py`) and leak decisions (`frame_scan.py decide`) always prompt; only compose/mask/scan are pre-approved | Consent for what is captured and what ships (review WR-05) | ✓ Good — Phase 4 |
-| MIT license | User's choice; matches `/brag` | — Pending |
-| Name: `brag-plus`, distributed as GitHub plugin | Signals it extends `/brag` | — Pending |
+| MIT license | User's choice; matches `/brag` | ✓ Good |
+| Name: `brag-plus`, distributed as GitHub plugin | Signals it extends `/brag` | ✓ Good |
+| VM mode verified with stubs, then ONE owner-present live smoke test (OD-1) | Owner: stubs plus a short live check, no long proof campaigns | ✓ Good — the live test found 6 bugs stubs could not (macOS 27 ssh-keyscan, lsappinfo and grant location, recorder scale) |
+| Phase 05.1 dropped; web-in-VM closed in Phase 5 as a Safari scene | Owner: "a VM is a VM regardless of the content" | ✓ Good |
+| Fresh one-commit public history; `.planning/` kept and scrubbed; reference projects unnamed | Owner choices 1A/2B/private (2026-11-30) | ✓ Good — history leak scan clean; full history in a verified local bundle |
 
 ## Evolution
 
@@ -118,4 +128,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-11-30 after Phase 4*
+*Last updated: 2026-11-30 after v1.1 milestone*

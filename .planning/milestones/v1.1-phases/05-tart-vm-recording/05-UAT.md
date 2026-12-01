@@ -5,6 +5,10 @@ status: passed
 type: live-smoke-test
 date: "2026-11-30"
 host: "macOS 27.2.1 arm64, Tart 2.41.1, image macos-golden-gate-vanilla:27.2 (cached)"
+audit_acknowledged:
+  milestone: v1.1
+  at: 2026-11-30
+  gap_snapshot: "passed::scenarios=0"
 ---
 
 # Phase 05 — Live smoke test (UAT)

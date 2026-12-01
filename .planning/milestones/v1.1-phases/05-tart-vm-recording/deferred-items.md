@@ -8,3 +8,4 @@
 - **Not caused by 05-08** (this plan changes docs, metadata and one test file; `git diff 7c7ff77 -- skills/brag-plus/scripts scripts` is empty). Not fixed here because it is in shared Phase 2 code outside this plan's files.
 - **Suggested fix for a later plan:** trim the encoded audio to the video's duration (an `atrim`/`-t` of the master duration after `loudnorm`), with a unit test in `tests/test_encode.py` for a length one frame past a 100 ms multiple; or make the harness's take length deterministic.
 - **User impact:** a real run whose `video_end` lands on such a length would be expected to fail the encode gate with the numbers printed (an honest stop, not a bad delivery); not reproduced outside the harness.
+  status: acknowledged
