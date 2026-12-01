@@ -1,0 +1,11 @@
+/Users/[A-Za-z0-9._-]+
+/home/[a-z_][a-z0-9_-]*
+[A-Za-z]:\\Users\\
+(~|\$HOME|\$\{HOME\})/dev/[A-Za-z0-9._-]
+/private/var/folders/
+Library/Keychains
+\.keychain(-db)?
+[A-Za-z0-9-]+\.(local|lan|home\.arpa)([^A-Za-z0-9-]|$)
+[A-Za-z0-9-]+\.ts\.net
+[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}
+sk_[0-9a-f]{32,}

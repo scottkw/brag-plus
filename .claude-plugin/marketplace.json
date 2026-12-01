@@ -1,0 +1,12 @@
+{
+  "name": "brag-plus",
+  "description": "Make narrated product and hero videos from one command, from a mock-up, real screenshots, or a recorded macOS app in a VM (partly manual).",
+  "owner": { "name": "scottkw" },
+  "plugins": [
+    {
+      "name": "brag-plus",
+      "source": "./",
+      "description": "Interview, per-tool setup, facts, storyboard, an offline Kokoro voice-over or an optional ElevenLabs voice picked by ear, an animated HTML mock-up of your product UI or real screenshots of a web or macOS app moved with pan and zoom, a privacy scan of every frame that asks you about each hit, bundled music and sound effects, captions, reviewed web-ready MP4 cuts in 16:9, 9:16 and square with WebP and JPEG posters and an embed snippet, clip series with a tabbed player, re-opening a finished run, and optional ask-first site-hero wiring. Optional VM recording of a macOS app in a Tart VM (partly manual and per app: a prepared VM, one stop for two permissions, asks before each create, boot, record, build or download) with cursor, key hints and zoom. A web app can be recorded in Safari inside the VM; Linux VMs come in a later version."
+    }
+  ]
+}

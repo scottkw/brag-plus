@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "match": "music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3",
+      "kind": "music",
+      "title": "Happy Beats & Business Moves Vol. 12",
+      "author": "Sascha Ende",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://ende.app/en",
+      "attribution": "Music: \"Happy Beats & Business Moves Vol. 12\" by Sascha Ende (https://ende.app), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed, faded and mixed under voice-over.",
+      "modified": false,
+      "downloaded": "2026-11-29",
+      "tags": ["upbeat"]
+    },
+    {
+      "match": "music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3",
+      "kind": "music",
+      "title": "Happy Beats & Business Moves Vol. 1",
+      "author": "Sascha Ende",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://ende.app/en",
+      "attribution": "Music: \"Happy Beats & Business Moves Vol. 1\" by Sascha Ende (https://ende.app), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed, faded and mixed under voice-over.",
+      "modified": false,
+      "downloaded": "2026-11-29",
+      "tags": ["bright"]
+    },
+    {
+      "match": "music/happy-beats-business-moves-vol-9-by-ende-dot-app.mp3",
+      "kind": "music",
+      "title": "Happy Beats & Business Moves Vol. 9",
+      "author": "Sascha Ende",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://ende.app/en",
+      "attribution": "Music: \"Happy Beats & Business Moves Vol. 9\" by Sascha Ende (https://ende.app), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed, faded and mixed under voice-over.",
+      "modified": false,
+      "downloaded": "2026-11-29",
+      "tags": ["cinematic", "calm"]
+    },
+    {
+      "match": "music/happy-beats-business-moves-vol-10-by-ende-dot-app.mp3",
+      "kind": "music",
+      "title": "Happy Beats & Business Moves Vol. 10",
+      "author": "Sascha Ende",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://ende.app/en",
+      "attribution": "Music: \"Happy Beats & Business Moves Vol. 10\" by Sascha Ende (https://ende.app), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed, faded and mixed under voice-over.",
+      "modified": false,
+      "downloaded": "2026-11-29",
+      "tags": ["alternate"]
+    },
+    {
+      "match": "music/happy-beats-business-moves-vol-11-by-ende-dot-app.mp3",
+      "kind": "music",
+      "title": "Happy Beats & Business Moves Vol. 11",
+      "author": "Sascha Ende",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://ende.app/en",
+      "attribution": "Music: \"Happy Beats & Business Moves Vol. 11\" by Sascha Ende (https://ende.app), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed, faded and mixed under voice-over.",
+      "modified": false,
+      "downloaded": "2026-11-29",
+      "tags": ["alternate"]
+    },
+    {
+      "match": "sfx/kenney-interface-sounds/",
+      "kind": "sfx",
+      "title": "Interface Sounds",
+      "author": "Kenney (www.kenney.nl)",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "modified": false,
+      "downloaded": "2026-11-29",
+      "tags": ["ui"],
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists."
+    },
+    {
+      "match": "sfx/kenney-impact-sounds/",
+      "kind": "sfx",
+      "title": "Impact Sounds",
+      "author": "Kenney (www.kenney.nl)",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "attribution": "Sound effects: Impact Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "modified": false,
+      "downloaded": "2026-11-29",
+      "tags": ["impact"],
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists."
+    }
+  ]
+}

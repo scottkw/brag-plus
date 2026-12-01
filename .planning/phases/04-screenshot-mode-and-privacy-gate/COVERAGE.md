@@ -1,0 +1,1 @@
+No external API integration: Phase 4 drives local tools only (Playwright against the user's own app on loopback or a public site they confirm, macOS screencapture, and the on-device Apple Vision framework through osascript); no third-party web service or SDK account is called.

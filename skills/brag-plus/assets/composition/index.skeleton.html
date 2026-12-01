@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Filled by scaffold.py with string.Template; a missing slot crashes. Scene content
+     lives in compositions/*.html, never here. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+    </style>
+    <script src="assets/vendor/gsap.min.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="$video_end"
+      data-width="$width"
+      data-height="$height"
+    >
+      <div
+        id="intro"
+        data-composition-id="intro"
+        data-composition-src="compositions/intro.html"
+        data-start="0"
+        data-duration="$intro_end"
+        data-track-index="1"
+        data-width="$width"
+        data-height="$height"
+      ></div>
+$scene_hosts
+$voice_clips
+$bed_clip
+$sfx_clips
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

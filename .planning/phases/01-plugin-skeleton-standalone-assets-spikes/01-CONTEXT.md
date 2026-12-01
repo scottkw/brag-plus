@@ -1,0 +1,77 @@
+# Phase 1: Plugin skeleton, standalone assets, spikes - Context
+
+**Gathered:** 2026-11-28
+**Status:** Ready for planning
+
+<domain>
+## Phase Boundary
+
+Deliver an installable, standalone, MIT-licensed Claude Code plugin named `brag-plus` whose `/brag-plus` skill starts with `/brag` absent and loads its own planning, storyboard and tone guidance plus bundled licensed music and SFX. Also run and record three spikes (HyperFrames 0.9.104 against the old Reference A composition, Linux GUI guest feasibility, ende.app license re-read) and stand up an early CI leak guard. No video generation pipeline yet (that is Phase 2).
+
+</domain>
+
+<decisions>
+## Implementation Decisions
+
+### Packaging & assets
+- Install contract: marketplace name `brag-plus`, plugin name `brag-plus`. Users run `claude plugin marketplace add scottkw/brag-plus` then `claude plugin install brag-plus@brag-plus`, and start it with `/brag-plus` — **Reversibility:** one-way — published install instructions and users' installed marketplace entries depend on these names
+- Music storage: bundle the ende.app CC BY 4.0 tracks in plain git (now five tracks, ~13 MB — see "Music sourcing" below, which supersedes the original three-track/~10 MB figure), no Git LFS — **Reversibility:** costly — binaries stay in git history unless rewritten, and plugin installs clone via git and may not fetch LFS objects
+
+### Skill behavior
+- Invocation: `/brag-plus` works, and Claude may also start the skill from natural phrases ("make a launch video", "make a hero video"). So do NOT set `disable-model-invocation: true`. The skill description must be specific (narrated product/hero video, three visual modes) so it is distinguishable from `/brag` when both are installed
+- Tone presets: offer a full set of about seven presets, similar breadth to `/brag` (e.g. default, polished, yc-parody, chaotic, deadpan, cinematic, app-store), written fresh for brag-plus, plus an explicit "freeform" option where the user describes the tone in their own words
+- Default length: about 30 s when the user does not specify. The user can choose any length (no cap); above ~45 s the skill suggests a series (Phase 2 behavior, guidance written now)
+
+### Owner confirmations (after research)
+- Public author name for the MIT LICENSE copyright line and plugin.json `author.name`: `scottkw`. No email anywhere
+- Pushing `main` to the private GitHub repo `scottkw/brag-plus` during Phase 1 is approved (for the GitHub-URL install check). The repo stays private until the Phase 6 scrub
+- Bundled music: AI-assisted ende.app tracks are acceptable; choose by fit and license only
+- Music sourcing (changed during execution, 2026-11-29): the owner never gathers music by hand and the skill must handle it. Bundle all five "Happy Beats / Business Moves" tracks (Vol. 1, 9, 10, 11, 12) by Sascha Ende, copied byte-for-byte from the installed /brag plugin's bundled `assets/music/` at build time (~13 MB, CC BY 4.0, credited "Music: Sascha Ende, ende.app (CC BY 4.0)" plus the edited-use statement). No human download step. Cinematic/calm tones use the mellowest of the five. brag-plus still has no runtime dependency on /brag: the copies ship inside brag-plus. This supersedes the earlier "three tracks, owner downloads from ende.app" plan
+- SFX sourcing (orchestrator decision applying the owner's "skill handles assets, no manual downloads" rule, 2026-11-29): kenney.nl returns 403 to automation, so the 25 Kenney CC0 sound effects are copied byte-for-byte from the installed /brag plugin's bundled `assets/sfx/interface/` and `assets/sfx/impact/` folders at build time (CC0 per /brag's audio reference: "All SFX are CC0 (Kenney.nl, public domain)"). 16 of the original 25 allowlisted names exist there; the other 9 are replaced by the closest-role files from the same /brag folders. No owner download step. No runtime read of /brag
+- Music license evidence (owner decision, 2026-11-29): the owner ACCEPTS /brag's bundled-music README license statement (CC BY 4.0, credit "Music: Sascha Ende, ende.app (CC BY 4.0)") plus the CC BY 4.0 legal code as sufficient evidence. No ende.app page re-read is required now or before publishing (ende.app blocks automated access)
+- Python tooling: black-compatible ruff format + ruff lint + mypy, all venv-only, each install confirmed (owner decision during plan revision; installs gated by the 01-02 Task 1 legitimacy checkpoint)
+
+### Decided autonomously
+- [Packaging] Q: "Repo layout" → Selected: "Plugin at repo root: .claude-plugin/{plugin.json,marketplace.json}, skills/brag-plus/{SKILL.md,references/,assets/,scripts/}, no dependencies key" — files move freely before first public release
+- [Packaging] Q: "Skill structure" → Selected: "Short router SKILL.md (~150 lines) plus per-stage reference files loaded on demand" — prose reorganization only
+- [Assets] Q: "Integrity record" → Selected: "assets/manifest.json with sha256, license, source URL per bundled file" — regenerated by a script
+- [Spikes] Q: "Where spike verdicts live" → Selected: ".planning/research/SPIKE-VERDICTS.md, read by later phases" — it is a doc
+- [Spikes] Q: "Clean-install test method" → Selected: "Temporary CLAUDE_CONFIG_DIR plus local-path marketplace (no push needed); GitHub-URL install rechecked after first push" — test harness only
+- [CI] Q: "Early leak guard" → Selected: "GitHub Actions workflow: machine-path/username/email grep plus JSON validity on every push" — one workflow file
+
+### Claude's Discretion
+- Linux GUI spike depth: run a REAL but time-boxed spike in this phase. Check free disk first (host had ~154 GiB free). Pull a cirruslabs Ubuntu Tart image, install a lightweight Xorg desktop, drive it with xdotool, and record a ~20 s take with the existing ScreenCaptureKit approach. Time box about 60–90 min. Verdict is one of go / experimental / unsupported; if blocked or over the time box, record "experimental" with the reasons. Delete the spike VM afterwards (only VMs the spike created; namespace them, e.g. `brag-plus-spike-*`, and never touch other VMs on the host).
+
+</decisions>
+
+<code_context>
+## Existing Code Insights
+
+### Reusable Assets
+- Repo is greenfield (only `.planning/`, `.gitignore`, `.claude/CLAUDE.md`).
+- Reference implementations on this machine (read-only inputs, never shipped as paths): the Reference A brag repo (HyperFrames 0.7.5 composition, Kokoro narration, RUNBOOK) and the Reference B website `video/` tree (Tart VM recorder `record-window.swift`, input driver, golden VM scripts, encode/publish scripts). The HyperFrames spike renders the Reference A landscape composition under 0.9.104.
+- `/brag` v0.6.0 is installed locally and may be READ for inspiration only. Anything adapted carries the MIT notice in CREDITS.md. Its music came from ende.app and its SFX from Kenney; SFX come directly from kenney.nl. Music: superseded by the "Music sourcing" owner decision — the five CC BY tracks are copied byte-for-byte from /brag's bundled music at build time (no runtime read of /brag).
+
+### Established Patterns
+- GSD planning docs under `.planning/`. Research decisions: HyperFrames 0.9.104 exact pin (Node >= 22), Tart 2.42.0 from `openai/tools/tart`, kokoro-onnx 0.6.1 on Python 3.12 via uv (host python3 is 3.15).
+
+### Integration Points
+- `.claude-plugin/plugin.json` + `marketplace.json` at repo root; `skills/brag-plus/SKILL.md` is the entry point. If only `/brag-plus:brag-plus` resolves, add a `commands/brag-plus.md` shim.
+
+</code_context>
+
+<specifics>
+## Specific Ideas
+
+- The user wants credit to `/brag` and Shunit Haviv Hakimi to be prominent (README and CREDITS), framed as inspiration, since brag-plus no longer depends on it.
+- No machine-specific paths, usernames or email in any shipped file (pre-publish scrub is a v1 requirement); the CI grep enforces this from Phase 1.
+- Start README.md skeleton and CREDITS.md now and keep them updated each phase.
+
+</specifics>
+
+<deferred>
+## Deferred Ideas
+
+None — discussion stayed within phase scope
+
+</deferred>

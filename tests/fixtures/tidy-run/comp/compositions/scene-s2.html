@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #14151b;
+      color: #f4f5f8;
+      font-family: Inter, sans-serif;
+    }
+    #s2-card {
+      position: absolute;
+      left: 560px;
+      top: 190px;
+      width: 800px;
+      height: 700px;
+      border-radius: 28px;
+      background: #1e2029;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    }
+    #s2-title {
+      position: absolute;
+      left: 48px;
+      top: 40px;
+      font-size: 56px;
+      font-weight: 700;
+    }
+    .s2-task {
+      position: absolute;
+      left: 48px;
+      width: 704px;
+      height: 120px;
+      border-radius: 18px;
+      background: #2a2d3a;
+      font-size: 38px;
+      line-height: 120px;
+      text-indent: 40px;
+    }
+    #s2-dragged {
+      background: #5b8cff;
+      color: #0d1020;
+      font-weight: 700;
+      box-shadow: 0 20px 50px rgba(91, 140, 255, 0.4);
+    }
+    #s2-synced {
+      position: absolute;
+      left: 48px;
+      top: 600px;
+      padding: 0 28px;
+      height: 64px;
+      border-radius: 32px;
+      background: #1f3d2c;
+      color: #7be0a6;
+      font-size: 30px;
+      line-height: 64px;
+    }
+    #s2-hint {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 940px;
+      text-align: center;
+      font-size: 44px;
+      color: #9aa3b8;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-s2" data-width="1920" data-height="1080">
+    <div id="s2-card">
+      <div id="s2-title">Today</div>
+      <div class="s2-task" id="s2-task-1" style="top: 170px">Reply to the design review</div>
+      <div class="s2-task" id="s2-dragged" style="top: 320px">Plan the weekly review</div>
+      <div class="s2-task" id="s2-task-3" style="top: 470px">Pay the studio invoice</div>
+      <div id="s2-synced">Synced to your other devices</div>
+    </div>
+    <div id="s2-hint">Drag. Done.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#s2-task-1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.3);
+    tl.fromTo("#s2-task-3", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.3);
+    // The dragged card lands at 2.0 s into the scene (global 9.0 s, where the drop sound sits).
+    tl.fromTo("#s2-dragged", { opacity: 1, x: 620, y: -420, rotation: 6 }, { x: 0, y: 0, rotation: 0, duration: 1.4, ease: "power3.inOut" }, 0.6);
+    tl.fromTo("#s2-synced", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.3);
+    tl.fromTo("#s2-hint", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.6);
+    window.__timelines["scene-s2"] = tl;
+  </script>
+</template>

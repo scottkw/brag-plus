@@ -1,0 +1,54 @@
+{
+  "base": "/brag/tidy/",
+  "clips": [
+    {
+      "duration": "0:03",
+      "files": {
+        "mp4": "tidy-one.mp4",
+        "poster_jpg": "tidy-one.poster.jpg",
+        "poster_webp": "tidy-one.poster.webp",
+        "vtt": "tidy-one.vtt"
+      },
+      "id": "one",
+      "tab_label": "Drag",
+      "title": "Drag & drop",
+      "transcript": "First line. Second line."
+    },
+    {
+      "duration": "0:03",
+      "files": {
+        "mp4": "tidy-two.mp4",
+        "poster_jpg": "tidy-two.poster.jpg",
+        "poster_webp": "tidy-two.poster.webp",
+        "vtt": "tidy-two.vtt"
+      },
+      "id": "two",
+      "tab_label": "Find",
+      "title": "Find them again",
+      "transcript": "First line. Second line."
+    }
+  ],
+  "credits": [],
+  "files": {
+    "README.txt": "f91fd5038cf51f6976d4346dbbe712e0486179fe84baa9c474b696e4c52de147",
+    "player.css": "20d12248ef7dcdb90dafcb9a03a39088d1ce88c16768ec18264f8668d5cf848d",
+    "player.js": "a4b51bc08c84f1d2e411b2a7590cfe4d3e7121d2d744daead466f024b92b1d78",
+    "preview.html": "44f0fc8ae6de36924375b1eefb52da83294b169f3124ee5069ce36db0d34d933",
+    "series.html": "6d08bfd17181659db9ccb16530ce1d9ade8710cd59a1755c8b273f637df8ee26",
+    "tidy-one.mp4": "8822b71385119cef5f8e010f195ccb26701c79af7f4bc1f0e6cdc907fcc9909f",
+    "tidy-one.poster.jpg": "5971ff7b1d4c5c5b5ed3cde0533bff8c01e4000598039e7c6807b734b318681a",
+    "tidy-one.poster.webp": "4287774b44c63806f2eb8c38f6a9df4d729e89b0f53e89c2e5ecc7a18e701d05",
+    "tidy-one.vtt": "be6936ee0ef34cbf84cd8fec801375ba6c0935e082595d5258b9b02dbfd17469",
+    "tidy-two.mp4": "14332552f4b3d8cb0ed1bf28ce6116e0f76a9ae9ed16f9dcd2f9aea398590efe",
+    "tidy-two.poster.jpg": "ecb91f4e4a0c6579d571bdaac2e72af371b9194fe6849ef18adf74314a060e11",
+    "tidy-two.poster.webp": "018aab35d55aa4c13a51767a9a22f982cc0c14618bff5468440e14a114649c48",
+    "tidy-two.vtt": "befb77ac3d29c0b75befcc4a7c17370b80aa661947020781cd0833dcf69d8a47"
+  },
+  "fragment": "<link rel=\"stylesheet\" href=\"__BRAG_BASE__/player.css\">\n<section class=\"bp-series\" data-bp-series data-shape=\"16x9\" aria-label=\"Feature clips\">\n<div class=\"bp-tabs\" role=\"tablist\" aria-label=\"Feature clips\">\n<button type=\"button\" role=\"tab\" class=\"bp-tab\" id=\"bp-tidy-tab-one\" data-clip=\"one\" aria-controls=\"bp-tidy-panel-one\" aria-selected=\"true\" tabindex=\"0\">Drag</button>\n<button type=\"button\" role=\"tab\" class=\"bp-tab\" id=\"bp-tidy-tab-two\" data-clip=\"two\" aria-controls=\"bp-tidy-panel-two\" aria-selected=\"false\" tabindex=\"-1\">Find</button>\n</div>\n<div class=\"bp-panel\" role=\"tabpanel\" id=\"bp-tidy-panel-one\" aria-labelledby=\"bp-tidy-tab-one\" tabindex=\"0\"><img class=\"bp-poster\" alt=\"\" src=\"__BRAG_BASE__/tidy-one.poster.webp\" width=\"1920\" height=\"1080\"></div>\n<div class=\"bp-panel\" role=\"tabpanel\" id=\"bp-tidy-panel-two\" aria-labelledby=\"bp-tidy-tab-two\" tabindex=\"0\" hidden><img class=\"bp-poster\" alt=\"\" src=\"__BRAG_BASE__/tidy-two.poster.webp\" width=\"1920\" height=\"1080\"></div>\n<details class=\"bp-transcript\" data-clip=\"one\"><summary>Transcript</summary><p>First line. Second line.</p></details>\n<details class=\"bp-transcript\" data-clip=\"two\" hidden><summary>Transcript</summary><p>First line. Second line.</p></details>\n<script type=\"application/json\" data-bp-clips>{\"one\": {\"captions\": \"__BRAG_BASE__/tidy-one.vtt\", \"duration\": \"0:03\", \"poster\": \"__BRAG_BASE__/tidy-one.poster.webp\", \"src\": \"__BRAG_BASE__/tidy-one.mp4\", \"title\": \"Drag \\u0026 drop\"}, \"two\": {\"captions\": \"__BRAG_BASE__/tidy-two.vtt\", \"duration\": \"0:03\", \"poster\": \"__BRAG_BASE__/tidy-two.poster.webp\", \"src\": \"__BRAG_BASE__/tidy-two.mp4\", \"title\": \"Find them again\"}}</script>\n<noscript><a href=\"__BRAG_BASE__/tidy-one.mp4\">Drag &amp; drop</a> <a href=\"__BRAG_BASE__/tidy-two.mp4\">Find them again</a></noscript>\n<p class=\"bp-credit\"></p>\n</section>\n<script src=\"__BRAG_BASE__/player.js\" defer></script>\n",
+  "player_css_sha256": "20d12248ef7dcdb90dafcb9a03a39088d1ce88c16768ec18264f8668d5cf848d",
+  "player_js_sha256": "a4b51bc08c84f1d2e411b2a7590cfe4d3e7121d2d744daead466f024b92b1d78",
+  "schema_version": 1,
+  "shape": "16:9",
+  "slug": "tidy",
+  "tag": "16x9"
+}

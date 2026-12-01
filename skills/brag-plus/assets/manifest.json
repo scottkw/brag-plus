@@ -1,0 +1,541 @@
+{
+  "assets": [
+    {
+      "attribution": "Music: \"Happy Beats & Business Moves Vol. 1\" by Sascha Ende (https://ende.app), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed, faded and mixed under voice-over.",
+      "author": "Sascha Ende",
+      "bytes": 3936384,
+      "downloaded": "2026-11-29",
+      "kind": "music",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "path": "music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3",
+      "sha256": "aa56ab1cdcbef6b05566c6a7c114323078580ccf6a740a9e6c6b6c4b40b4389f",
+      "source_url": "https://ende.app/en",
+      "tags": [
+        "bright"
+      ],
+      "title": "Happy Beats & Business Moves Vol. 1"
+    },
+    {
+      "attribution": "Music: \"Happy Beats & Business Moves Vol. 10\" by Sascha Ende (https://ende.app), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed, faded and mixed under voice-over.",
+      "author": "Sascha Ende",
+      "bytes": 1441152,
+      "downloaded": "2026-11-29",
+      "kind": "music",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "path": "music/happy-beats-business-moves-vol-10-by-ende-dot-app.mp3",
+      "sha256": "f9912f2c962ada1e579f5ccc5a7d854d67e5e81ee96a7dd8c885a8480ae58d09",
+      "source_url": "https://ende.app/en",
+      "tags": [
+        "alternate"
+      ],
+      "title": "Happy Beats & Business Moves Vol. 10"
+    },
+    {
+      "attribution": "Music: \"Happy Beats & Business Moves Vol. 11\" by Sascha Ende (https://ende.app), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed, faded and mixed under voice-over.",
+      "author": "Sascha Ende",
+      "bytes": 2103552,
+      "downloaded": "2026-11-29",
+      "kind": "music",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "path": "music/happy-beats-business-moves-vol-11-by-ende-dot-app.mp3",
+      "sha256": "364a546834db4c0c2e3b3240eb6df03e98b7362230154b04c5c614442f6660d7",
+      "source_url": "https://ende.app/en",
+      "tags": [
+        "alternate"
+      ],
+      "title": "Happy Beats & Business Moves Vol. 11"
+    },
+    {
+      "attribution": "Music: \"Happy Beats & Business Moves Vol. 12\" by Sascha Ende (https://ende.app), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed, faded and mixed under voice-over.",
+      "author": "Sascha Ende",
+      "bytes": 2817792,
+      "downloaded": "2026-11-29",
+      "kind": "music",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "path": "music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3",
+      "sha256": "5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1",
+      "source_url": "https://ende.app/en",
+      "tags": [
+        "upbeat"
+      ],
+      "title": "Happy Beats & Business Moves Vol. 12"
+    },
+    {
+      "attribution": "Music: \"Happy Beats & Business Moves Vol. 9\" by Sascha Ende (https://ende.app), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed, faded and mixed under voice-over.",
+      "author": "Sascha Ende",
+      "bytes": 2728512,
+      "downloaded": "2026-11-29",
+      "kind": "music",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false,
+      "path": "music/happy-beats-business-moves-vol-9-by-ende-dot-app.mp3",
+      "sha256": "f5793597e520aa8fa9cce91086816fc1e15e3aac0128bcf375df51ba70c0dc63",
+      "source_url": "https://ende.app/en",
+      "tags": [
+        "cinematic",
+        "calm"
+      ],
+      "title": "Happy Beats & Business Moves Vol. 9"
+    },
+    {
+      "attribution": "Sound effects: Impact Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 13915,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-impact-sounds/impactBell_heavy_000.ogg",
+      "sha256": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "tags": [
+        "impact"
+      ],
+      "title": "Impact Sounds"
+    },
+    {
+      "attribution": "Sound effects: Impact Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 9429,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-impact-sounds/impactBell_heavy_003.ogg",
+      "sha256": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "tags": [
+        "impact"
+      ],
+      "title": "Impact Sounds"
+    },
+    {
+      "attribution": "Sound effects: Impact Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 5827,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-impact-sounds/impactGeneric_light_000.ogg",
+      "sha256": "f0e982611e97512fee5f777986b67e8b435434b601f94992ec044f7e89fb5acb",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "tags": [
+        "impact"
+      ],
+      "title": "Impact Sounds"
+    },
+    {
+      "attribution": "Sound effects: Impact Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 10474,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-impact-sounds/impactPlate_light_000.ogg",
+      "sha256": "6e797cf8a5bfc52d7ed5eb47c227974c1cf2a674954fec5b539cea7d62c7282c",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "tags": [
+        "impact"
+      ],
+      "title": "Impact Sounds"
+    },
+    {
+      "attribution": "Sound effects: Impact Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 6570,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-impact-sounds/impactSoft_heavy_000.ogg",
+      "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "tags": [
+        "impact"
+      ],
+      "title": "Impact Sounds"
+    },
+    {
+      "attribution": "Sound effects: Impact Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 5351,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-impact-sounds/impactSoft_medium_000.ogg",
+      "sha256": "7d3ba0bb5e60a11b5d3e558c141303dcf494256675fbf753c0d252d2cf0481e3",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "tags": [
+        "impact"
+      ],
+      "title": "Impact Sounds"
+    },
+    {
+      "attribution": "Sound effects: Impact Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 5506,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-impact-sounds/impactSoft_medium_001.ogg",
+      "sha256": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "tags": [
+        "impact"
+      ],
+      "title": "Impact Sounds"
+    },
+    {
+      "attribution": "Sound effects: Impact Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 5438,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-impact-sounds/impactSoft_medium_004.ogg",
+      "sha256": "b0a4dea90eed47accf50b768beff1166f2f1486fb139e4d025b2427637624bca",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "tags": [
+        "impact"
+      ],
+      "title": "Impact Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 4848,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/bong_001.ogg",
+      "sha256": "d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 4876,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/click_001.ogg",
+      "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 4275,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/click_002.ogg",
+      "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 4371,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/click_003.ogg",
+      "sha256": "2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 4486,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/click_004.ogg",
+      "sha256": "09e2c1b643b71b9aff9932b4e02d78db116446b9a14b00a5b2a9b28d2668fd8e",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 4410,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/click_005.ogg",
+      "sha256": "a3ee7ebb036bc3cdc218ae52bb27548c4f49bcf07505274f8b61b1af8236acc2",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 5859,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/drop_001.ogg",
+      "sha256": "692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 6411,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/drop_002.ogg",
+      "sha256": "4ac4d1cef7e936965cbf795852ca2020300b9e2ba7daa59f2bf4f1f7bf416218",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 6288,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/drop_003.ogg",
+      "sha256": "43d086d50f90493a98cd2e09aa6dbf150d164f1578e1ec768d21cb185571ad87",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 7266,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/error_005.ogg",
+      "sha256": "3f75b11df5b06d68d2c25fbf0e9c9d9e7dd9250562a4007ee34856b8a309a2ae",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 8288,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/error_006.ogg",
+      "sha256": "a97513d7fd2b12b1210c423be943b4c1ab0e899b11db95855e9b74836e646ae0",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 5473,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/glitch_002.ogg",
+      "sha256": "1da06a2e63ce131f5e0316ca27c75fc0d672db7a8f9b986c70693f2bd992eabc",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 6339,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/select_008.ogg",
+      "sha256": "f703b6b1c62dae1c246a46d5c2442802588f68be2df4d17e0d65cf7e0dbfc826",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 7097,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/switch_002.ogg",
+      "sha256": "6fc395be2ad1f99ce318a5d28f98fb76dbeb676d83a0b28239d8c1fb90736180",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 7814,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/switch_005.ogg",
+      "sha256": "e94dfab6fd6558068ab3ea97e22e4b4f16b83ee440e6abf33ec4c4e9fbe8a70e",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 7873,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/switch_006.ogg",
+      "sha256": "2676ddc4e341ee557b4d1dc8767ef8655540d66fb3ded6a1614080dbc4dc6f18",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    },
+    {
+      "attribution": "Sound effects: Interface Sounds by Kenney (www.kenney.nl), CC0 1.0.",
+      "author": "Kenney (www.kenney.nl)",
+      "bytes": 7921,
+      "downloaded": "2026-11-29",
+      "kind": "sfx",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": false,
+      "note": "Byte-for-byte copies from the Kenney files bundled with the /brag plugin; kenney.nl blocks automated download, so no archive hash exists.",
+      "path": "sfx/kenney-interface-sounds/switch_007.ogg",
+      "sha256": "eeaf60c2abc7e1b715e2b032401bcbf6b3753b77f96b238f861a034a75515967",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "tags": [
+        "ui"
+      ],
+      "title": "Interface Sounds"
+    }
+  ],
+  "schemaVersion": 1
+}

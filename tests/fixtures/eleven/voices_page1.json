@@ -1,0 +1,14 @@
+{
+  "voices": [
+    {"voice_id": "VoiceAaa111", "name": "Adam", "category": "premade",
+     "labels": {"gender": "male", "use_case": "narration"}},
+    {"voice_id": "VoiceBbb222", "name": "Bella", "category": "premade",
+     "labels": {"gender": "female", "use_case": "conversational"}},
+    {"voice_id": "VoiceCcc333", "name": "Sam", "category": "premade",
+     "labels": {"gender": "male", "use_case": "social media"}},
+    {"voice_id": "VoiceMyClone1", "name": "My Clone", "category": "cloned",
+     "labels": {}}
+  ],
+  "has_more": true,
+  "next_page_token": "tok2"
+}

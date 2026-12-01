@@ -1,0 +1,14 @@
+{
+  "voices": [
+    {"voice_id": "VoiceAaa111", "name": "Adam", "category": "premade",
+     "labels": {"gender": "male", "use_case": "narration"}},
+    {"voice_id": "VoiceDdd444", "name": "Sam", "category": "premade",
+     "labels": {"gender": "female", "use_case": "narration"}},
+    {"voice_id": "VoicePro5555", "name": "Pro Voice", "category": "professional",
+     "labels": {}},
+    {"voice_id": "VoiceGen6666", "name": "Designed", "category": "generated",
+     "labels": {}}
+  ],
+  "has_more": false,
+  "next_page_token": null
+}

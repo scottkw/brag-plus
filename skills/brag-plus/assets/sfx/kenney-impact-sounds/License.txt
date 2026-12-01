@@ -1,0 +1,15 @@
+Impact Sounds
+Created by Kenney (kenney.nl)
+
+License: Creative Commons Zero, CC0 1.0 Universal (public domain dedication)
+Legal code: https://creativecommons.org/publicdomain/zero/1.0/
+Pack page:  https://kenney.nl/assets/impact-sounds
+
+You may use these sound effects in personal, educational and commercial
+projects. Credit is not required; crediting Kenney (www.kenney.nl) is
+appreciated.
+
+Provenance: the files in this folder are byte-for-byte copies of Kenney's
+Impact Sounds, taken from the copies bundled with the /brag plugin. This
+notice was written for brag-plus; the original pack's License.txt was not
+available when the files were bundled.

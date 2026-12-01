@@ -1,0 +1,32 @@
+name: leak-guard
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: leak-guard-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Machine-specific leak scan
+        env:
+          LEAK_EXTRA_REGEX: ${{ secrets.LEAK_EXTRA_REGEX }}
+        run: bash scripts/leak-scan.sh
+      - name: JSON validity
+        run: git ls-files -z '*.json' | xargs -0 -n1 jq empty
+      - name: Python venv (standard library only)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+      - name: Asset manifest matches files
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" -I skills/brag-plus/scripts/build_assets_manifest.py --check
+      - name: Asset manifest tests
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" -I -m unittest discover -s tests -v

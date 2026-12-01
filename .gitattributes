@@ -1,0 +1,6 @@
+# Audio stays binary and in plain git (plugin installs may not fetch LFS objects).
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.sh text eol=lf
+*.py text eol=lf

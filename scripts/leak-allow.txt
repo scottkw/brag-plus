@@ -1,0 +1,5 @@
+^/home/runner$
+^noreply@anthropic\.com$
+^noreply@github\.com$
+^[^@]+@example\.(com|org|net|invalid)$
+^[0-9]+\+[A-Za-z0-9-]+@users\.noreply\.github\.com$
